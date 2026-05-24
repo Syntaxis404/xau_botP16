@@ -22,10 +22,10 @@ function readRuntimeState(): Record<string, unknown> {
   }
 }
 
-function readHeartbeat(): { bot_alive?: boolean; updated_at?: string; watchdog_alive?: boolean } {
+function readHeartbeat(): { bot_alive?: boolean; last_heartbeat?: string; watchdog_alive?: boolean } {
   try {
     const raw = fs.readFileSync(HEARTBEAT_FILE, "utf-8");
-    return JSON.parse(raw) as { bot_alive?: boolean; updated_at?: string; watchdog_alive?: boolean };
+    return JSON.parse(raw) as { bot_alive?: boolean; last_heartbeat?: string; watchdog_alive?: boolean };
   } catch {
     return {};
   }
@@ -120,7 +120,9 @@ function deriveHealth(
   if (status === "stopped")               return "stopped";
   if (status === "paused")               return "paused";
 
-  const ZOMBIE_THRESHOLD_MS = 3 * 60 * 1000;
+  // Keep zombie threshold aligned with HB_MAX_AGE_MS so a running bot
+  // isn't prematurely declared dead between its 5-minute cycles.
+  const ZOMBIE_THRESHOLD_MS = 8 * 60 * 1000;
   const isAlive = hbAlive || fileAgeMs < ZOMBIE_THRESHOLD_MS;
 
   if ((status === "running" || status === "recovering") && !isAlive) {
@@ -151,10 +153,12 @@ router.get("/runtime", (_req, res) => {
   // ── Heartbeat
   const hb      = readHeartbeat();
   let hbAgeMs   = Infinity;
-  if (hb.updated_at) {
-    try { hbAgeMs = Date.now() - new Date(hb.updated_at).getTime(); } catch { /* ignore */ }
+  if (hb.last_heartbeat) {
+    try { hbAgeMs = Date.now() - new Date(hb.last_heartbeat).getTime(); } catch { /* ignore */ }
   }
-  const HB_MAX_AGE_MS = 3 * 60 * 1000;
+  // Allow up to 8 min — the bot cycle is 5 min; heartbeat is refreshed once per cycle
+  // and also every 60 s during the inter-cycle sleep after the watchdog patch.
+  const HB_MAX_AGE_MS = 8 * 60 * 1000;
   const hbAlive       = hb.bot_alive === true && hbAgeMs < HB_MAX_AGE_MS;
 
   // ── Grace period check
@@ -180,7 +184,7 @@ router.get("/runtime", (_req, res) => {
   })();
 
   const loopAlive = !isStopped && !isCrashed && !isStarting && (
-    hbAlive || fileAgeMs < 3 * 60 * 1000
+    hbAlive || fileAgeMs < 8 * 60 * 1000
   );
 
   // Startup diagnostics fields

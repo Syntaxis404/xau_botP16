@@ -328,7 +328,7 @@ export default function ExecutionIntelligencePanel() {
           )}
 
           {/* Lot factor badge */}
-          {!noData && data?.lot_factor !== undefined && (
+          {!noData && data?.lot_factor != null && (
             <div className="flex items-center gap-2 flex-wrap">
               <span className="text-[10px] text-zinc-500">Lot factor:</span>
               <span className={`text-[11px] font-bold font-mono ${

@@ -220,6 +220,34 @@ def _sleep_with_control_check(seconds: float, get_cmd_fn) -> None:
                 break
 
 
+def _sleep_with_heartbeat(seconds: float, get_cmd_fn, monitor_obj) -> None:
+    """Sleep for `seconds`, polling control every 5 s and refreshing the
+    heartbeat file every 60 s so the dashboard doesn't declare the bot dead
+    between its 5-minute trading cycles."""
+    global _shutdown
+    elapsed = 0.0
+    hb_elapsed = 0.0
+    HB_INTERVAL = 60.0
+    while elapsed < seconds and not _shutdown:
+        chunk = min(5.0, seconds - elapsed)
+        time.sleep(chunk)
+        elapsed    += chunk
+        hb_elapsed += chunk
+        if hb_elapsed >= HB_INTERVAL and monitor_obj:
+            try:
+                monitor_obj.update_heartbeat()
+            except Exception:
+                pass
+            hb_elapsed = 0.0
+        if not _shutdown:
+            try:
+                cmd = get_cmd_fn()
+            except Exception:
+                cmd = "running"
+            if cmd != "running":
+                break
+
+
 # ── Cycle runner ───────────────────────────────────────────────────────────────
 
 def _run_cycle(runtime: dict, monitor, paper_trading_mod, log_crash_fn,
@@ -603,7 +631,7 @@ def main():
         # 7. Paused
         if cmd == "paused":
             print(f"[WATCHDOG] Paused — holding at {_now_str()}")
-            _sleep_with_control_check(PAUSE_POLL_SECONDS, get_command_fn)
+            _sleep_with_heartbeat(PAUSE_POLL_SECONDS, get_command_fn, monitor)
             continue
 
         # 8. Running — execute one trading cycle
@@ -619,10 +647,13 @@ def main():
         save_runtime_state(runtime)
 
         # 9. Wait until next cycle (or retry delay on failure)
+        # Use _sleep_with_heartbeat so the heartbeat file is refreshed every 60 s
+        # during the wait — prevents the dashboard from declaring the bot dead
+        # between its 5-minute cycles.
         cycle_elapsed = time.time() - cycle_start
         wait = max(0.0, (CYCLE_SECONDS if success else RETRY_DELAY) - cycle_elapsed)
         if wait > 0:
-            _sleep_with_control_check(wait, get_command_fn)
+            _sleep_with_heartbeat(wait, get_command_fn, monitor)
 
     # ─── Clean shutdown ────────────────────────────────────────────────────────
     record_shutdown(runtime)

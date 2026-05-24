@@ -91,7 +91,17 @@ function isBotRunning(): boolean {
     if (status === "stopped")            return false;
     if (status === "crashed")            return false;
     if (status === "starting")           return true;
-    if (ageMs >= 3 * 60 * 1000)          return false;
+    if (ageMs >= 8 * 60 * 1000)          return false;
+
+    // Cross-check the heartbeat file; if it is stale the Python process is gone.
+    try {
+      const hb    = readJson(path.join(BOT_DIR, "trades/heartbeat.json"));
+      const hbTs  = (hb.last_heartbeat as string) ?? "";
+      if (hbTs) {
+        const hbAge = Date.now() - new Date(hbTs).getTime();
+        if (hbAge > 8 * 60 * 1000) return false;
+      }
+    } catch { /* heartbeat file missing — fall through */ }
 
     const ctrl = readJson(path.join(BOT_DIR, "trades/bot_control.json"));
     const cmd  = (ctrl.command as string) ?? "running";

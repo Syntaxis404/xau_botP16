@@ -67,8 +67,28 @@ from strategies import StrategyContext
 from signal_filter import evaluate_signal as filter_signal
 import strategy_manager
 import cooldown_manager
-from adaptive_engine import AdaptiveEngine, format_telegram_block as adaptive_block
-from local_ai import LocalAI, format_telegram_block as ai_block
+try:
+    from adaptive_engine import AdaptiveEngine, format_telegram_block as adaptive_block
+    _adaptive_engine_module_ok = True
+except Exception as _aem_e:
+    print(f"[paper_trading] adaptive_engine unavailable at import: {_aem_e}")
+    _adaptive_engine_module_ok = False
+    class AdaptiveEngine:  # type: ignore[no-redef]
+        def __init__(self): pass
+        def evaluate(self, *a, **kw): return {"mode": "NORMAL", "lot_multiplier": 1.0, "sl_multiplier": 1.5, "tp_multiplier": 2.5, "dangerous": False, "reason": "unavailable"}
+        def save(self): pass
+    def adaptive_block(_r): return ""  # type: ignore[misc]
+
+try:
+    from local_ai import LocalAI, format_telegram_block as ai_block
+    _local_ai_module_ok = True
+except Exception as _laim_e:
+    print(f"[paper_trading] local_ai unavailable at import: {_laim_e}")
+    _local_ai_module_ok = False
+    class LocalAI:  # type: ignore[no-redef]
+        def __init__(self): pass
+        def calibrate(self, *a, **kw): return {"approved": True, "reason": "unavailable"}
+    def ai_block(_r): return ""  # type: ignore[misc]
 
 # ── New observability modules ──────────────────────────────────────────────────
 try:

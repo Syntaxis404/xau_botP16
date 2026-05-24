@@ -1,5 +1,5 @@
 {
-  "status": "starting",
+  "status": "running",
   "start_time": "2026-05-24 19:46:37 UTC",
   "start_timestamp": 1779651997.858594,
   "restart_count": 35,
@@ -766,38 +766,8 @@
   "paused_at": null,
   "stop_timestamp": 1779658894.739,
   "startup_error": null,
-  "startup_phase": "STARTING",
+  "startup_phase": "RUNNING",
   "startup_log": [
-    {
-      "time": "2026-05-24 17:56:41 UTC",
-      "phase": "STARTING",
-      "detail": "Watchdog process launched"
-    },
-    {
-      "time": "2026-05-24 17:56:41 UTC",
-      "phase": "CONNECTING",
-      "detail": "Step 1/8: Loading env_repair"
-    },
-    {
-      "time": "2026-05-24 17:56:46 UTC",
-      "phase": "CONNECTING",
-      "detail": "Step 2/8: Loading runtime_state"
-    },
-    {
-      "time": "2026-05-24 17:56:47 UTC",
-      "phase": "CONNECTING",
-      "detail": "Step 3/8: Loading config"
-    },
-    {
-      "time": "2026-05-24 17:56:47 UTC",
-      "phase": "CONNECTING",
-      "detail": "Step 4/8: Loading crash_logger"
-    },
-    {
-      "time": "2026-05-24 17:56:47 UTC",
-      "phase": "CONNECTING",
-      "detail": "Step 5/8: Loading telegram_bot"
-    },
     {
       "time": "2026-05-24 17:56:47 UTC",
       "phase": "CONNECTING",
@@ -997,6 +967,56 @@
       "time": "2026-05-24 19:46:37 UTC",
       "phase": "CONNECTING",
       "detail": "Step 8/8: Loading paper_trading + mt5_connector"
+    },
+    {
+      "time": "2026-05-24 21:55:53 UTC",
+      "phase": "STARTING",
+      "detail": "Watchdog process launched"
+    },
+    {
+      "time": "2026-05-24 21:55:53 UTC",
+      "phase": "CONNECTING",
+      "detail": "Step 1/8: Loading env_repair"
+    },
+    {
+      "time": "2026-05-24 21:56:03 UTC",
+      "phase": "CONNECTING",
+      "detail": "Step 2/8: Loading runtime_state"
+    },
+    {
+      "time": "2026-05-24 21:56:03 UTC",
+      "phase": "CONNECTING",
+      "detail": "Step 3/8: Loading config"
+    },
+    {
+      "time": "2026-05-24 21:56:03 UTC",
+      "phase": "CONNECTING",
+      "detail": "Step 4/8: Loading crash_logger"
+    },
+    {
+      "time": "2026-05-24 21:56:03 UTC",
+      "phase": "CONNECTING",
+      "detail": "Step 5/8: Loading telegram_bot"
+    },
+    {
+      "time": "2026-05-24 21:56:04 UTC",
+      "phase": "CONNECTING",
+      "detail": "Step 6/8: Loading bot_control + diagnostics"
+    },
+    {
+      "time": "2026-05-24 21:56:04 UTC",
+      "phase": "CONNECTING",
+      "detail": "Step 7/8: Loading StabilityMonitor"
+    },
+    {
+      "time": "2026-05-24 21:56:04 UTC",
+      "phase": "CONNECTING",
+      "detail": "Step 8/8: Loading paper_trading + mt5_connector"
+    },
+    {
+      "time": "2026-05-24 21:56:05 UTC",
+      "phase": "RUNNING",
+      "detail": "All modules loaded \u2014 entering trading loop"
     }
   ],
   "startup_traceback": null
