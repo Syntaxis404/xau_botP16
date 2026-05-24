@@ -1,19 +1,14 @@
 {
   "status": "running",
-  "start_time": "2026-05-24 19:46:37 UTC",
-  "start_timestamp": 1779651997.858594,
-  "restart_count": 35,
+  "start_time": "2026-05-24 22:06:06 UTC",
+  "start_timestamp": 1779660366.577544,
+  "restart_count": 36,
   "total_crashes": 1,
   "last_crash_at": "2026-05-24 17:56:47 UTC",
   "last_crash_reason": "Startup crash in StabilityMonitor: invalid syntax (stability_monitor.py, line 489)",
   "consecutive_failures": 0,
-  "last_healthy_at": "2026-05-24 19:51:39 UTC",
+  "last_healthy_at": "2026-05-24 22:06:07 UTC",
   "recovery_events": [
-    {
-      "timestamp": "2026-05-23 14:41:38 UTC",
-      "type": "STARTUP",
-      "message": "Bot started (run #7)"
-    },
     {
       "timestamp": "2026-05-23 15:33:21 UTC",
       "type": "STARTUP",
@@ -258,14 +253,14 @@
       "timestamp": "2026-05-24 19:46:37 UTC",
       "type": "STARTUP",
       "message": "Bot started (run #35)"
+    },
+    {
+      "timestamp": "2026-05-24 22:06:06 UTC",
+      "type": "STARTUP",
+      "message": "Bot started (run #36)"
     }
   ],
   "health_checks": [
-    {
-      "time": "2026-05-23 09:08:20 UTC",
-      "status": "ok",
-      "note": "cycle OK"
-    },
     {
       "time": "2026-05-23 09:13:20 UTC",
       "status": "ok",
@@ -760,59 +755,19 @@
       "time": "2026-05-24 19:51:39 UTC",
       "status": "ok",
       "note": "cycle OK"
+    },
+    {
+      "time": "2026-05-24 22:06:07 UTC",
+      "status": "ok",
+      "note": "cycle OK"
     }
   ],
-  "last_cycle_at": "2026-05-24 19:51:39 UTC",
+  "last_cycle_at": "2026-05-24 22:06:07 UTC",
   "paused_at": null,
   "stop_timestamp": 1779658894.739,
   "startup_error": null,
   "startup_phase": "RUNNING",
   "startup_log": [
-    {
-      "time": "2026-05-24 17:56:47 UTC",
-      "phase": "CONNECTING",
-      "detail": "Step 6/8: Loading bot_control + diagnostics"
-    },
-    {
-      "time": "2026-05-24 17:56:47 UTC",
-      "phase": "CONNECTING",
-      "detail": "Step 7/8: Loading StabilityMonitor"
-    },
-    {
-      "time": "2026-05-24 17:56:47 UTC",
-      "phase": "CRASHED",
-      "detail": "SyntaxError: invalid syntax (stability_monitor.py, line 489)"
-    },
-    {
-      "time": "2026-05-24 17:56:47 UTC",
-      "phase": "CONNECTING",
-      "detail": "Step 8/8: Loading paper_trading + mt5_connector"
-    },
-    {
-      "time": "2026-05-24 17:57:51 UTC",
-      "phase": "STARTING",
-      "detail": "Watchdog process launched"
-    },
-    {
-      "time": "2026-05-24 17:57:51 UTC",
-      "phase": "CONNECTING",
-      "detail": "Step 1/8: Loading env_repair"
-    },
-    {
-      "time": "2026-05-24 17:57:53 UTC",
-      "phase": "CONNECTING",
-      "detail": "Step 2/8: Loading runtime_state"
-    },
-    {
-      "time": "2026-05-24 17:57:53 UTC",
-      "phase": "CONNECTING",
-      "detail": "Step 3/8: Loading config"
-    },
-    {
-      "time": "2026-05-24 17:57:53 UTC",
-      "phase": "CONNECTING",
-      "detail": "Step 4/8: Loading crash_logger"
-    },
     {
       "time": "2026-05-24 17:57:53 UTC",
       "phase": "CONNECTING",
@@ -1017,6 +972,51 @@
       "time": "2026-05-24 21:56:05 UTC",
       "phase": "RUNNING",
       "detail": "All modules loaded \u2014 entering trading loop"
+    },
+    {
+      "time": "2026-05-24 22:06:03 UTC",
+      "phase": "STARTING",
+      "detail": "Watchdog process launched"
+    },
+    {
+      "time": "2026-05-24 22:06:03 UTC",
+      "phase": "CONNECTING",
+      "detail": "Step 1/8: Loading env_repair"
+    },
+    {
+      "time": "2026-05-24 22:06:06 UTC",
+      "phase": "CONNECTING",
+      "detail": "Step 2/8: Loading runtime_state"
+    },
+    {
+      "time": "2026-05-24 22:06:06 UTC",
+      "phase": "CONNECTING",
+      "detail": "Step 3/8: Loading config"
+    },
+    {
+      "time": "2026-05-24 22:06:06 UTC",
+      "phase": "CONNECTING",
+      "detail": "Step 4/8: Loading crash_logger"
+    },
+    {
+      "time": "2026-05-24 22:06:06 UTC",
+      "phase": "CONNECTING",
+      "detail": "Step 5/8: Loading telegram_bot"
+    },
+    {
+      "time": "2026-05-24 22:06:06 UTC",
+      "phase": "CONNECTING",
+      "detail": "Step 6/8: Loading bot_control + diagnostics"
+    },
+    {
+      "time": "2026-05-24 22:06:06 UTC",
+      "phase": "CONNECTING",
+      "detail": "Step 7/8: Loading StabilityMonitor"
+    },
+    {
+      "time": "2026-05-24 22:06:06 UTC",
+      "phase": "CONNECTING",
+      "detail": "Step 8/8: Loading paper_trading + mt5_connector"
     }
   ],
   "startup_traceback": null

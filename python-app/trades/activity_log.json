@@ -1,6 +1,14 @@
 {
   "events": [
     {
+      "id": "1779660363551-s1ka",
+      "ts": "2026-05-24T22:06:03.551Z",
+      "type": "bot_start",
+      "label": "Bot started",
+      "detail": "Started via dashboard",
+      "severity": "success"
+    },
+    {
       "id": "1779658974155-ukwj",
       "ts": "2026-05-24T21:42:54.155Z",
       "type": "bot_start",
